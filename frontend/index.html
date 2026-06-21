@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelGrid - Pinterest Clone</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#" id="logo-click" class="logo" aria-label="PixelGrid Inicio">📸 Pintterest</a>
+        
+        <nav class="nav-actions" aria-label="Menú de usuario">
+            <div id="auth-zone-logged-out">
+                <button id="open-login-btn" class="btn btn-secondary">Iniciar Sesión</button>
+                <button id="open-register-btn" class="btn btn-primary">Registrarse</button>
+            </div>
+            <div id="auth-zone-logged-in" class="hidden">
+                <span id="welcome-user"></span>
+                <button id="open-upload-btn" class="btn btn-success">Subir Imagen</button>
+                <button id="logout-btn" class="btn btn-danger">Salir</button>
+            </div>
+        </nav>
+    </header>
+
+    <div id="loader" class="loader-container" role="status" aria-live="polite">
+        <div class="spinner"></div>
+    </div>
+
+    <main class="main-container">
+        <section id="masonry-grid" class="masonry" aria-label="Galería de imágenes"></section>
+    </main>
+
+    <dialog id="auth-modal" class="modal" aria-labelledby="auth-title">
+        <div class="modal-content">
+            <button type="button" class="close close-modal" aria-label="Cerrar ventana modal">&times;</button>
+            <h2 id="auth-title">Iniciar Sesión</h2>
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="auth-username">Usuario</label>
+                    <input type="text" id="auth-username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="auth-password">Contraseña</label>
+                    <input type="password" id="auth-password" class="form-control" required>
+                </div>
+                <div id="auth-error" class="error-box hidden" role="alert"></div>
+                <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block">Enviar</button>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="detail-modal" class="modal" aria-label="Detalle de la publicación">
+        <div class="modal-content modal-large">
+            <button type="button" class="close close-modal" aria-label="Cerrar ventana modal">&times;</button>
+            
+            <div class="detail-container">
+                <figure class="detail-media">
+                    <img id="detail-img" src="" alt="Publicación seleccionada">
+                </figure>
+                
+                <section class="detail-info" aria-label="Interacciones y comentarios">
+                    <div class="like-section">
+                        <button id="like-btn" class="btn btn-like" aria-label="Dar me gusta">
+                            ❤️ <span id="detail-likes-count">0</span> Likes
+                        </button>
+                    </div>
+                    
+                    <h3>Comentarios</h3>
+                    <div id="comments-box" class="comments-list" role="log" aria-label="Lista de comentarios"></div>
+                    
+                    <form id="comment-form" class="comment-input-zone hidden">
+                        <input type="text" id="comment-input" placeholder="Añade un comentario..." required aria-label="Escribe tu comentario">
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                    </form>
+                    
+                    <p id="comment-auth-warn" class="warn-text">Inicia sesión para comentar o dar like.</p>
+                </section>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="upload-modal" class="modal" aria-labelledby="upload-title">
+        <div class="modal-content">
+            <button type="button" class="close close-modal" aria-label="Cerrar ventana modal">&times;</button>
+            <h2 id="upload-title">Compartir una nueva imagen</h2>
+            <form id="upload-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label class="dropzone">
+                        <span>Selecciona una imagen</span>
+                        <input type="file" id="file-input" name="file" accept="image/*" required>
+                    </label>
+                </div>
+                <figure id="preview-container" class="preview-container hidden">
+                    <img id="image-preview" src="" alt="Vista previa del archivo seleccionado">
+                </figure>
+                <button type="submit" id="upload-submit-btn" class="btn btn-success btn-block">Subir a S3</button>
+            </form>
+        </div>
+    </dialog>
+
+    <script src="app.js"></script>
+</body>
+</html>
